@@ -437,32 +437,39 @@ export default function Register() {
 
               <FormInput placeholder="Age" value={form.age} editable={false} />
 
-              <FormInput
-                placeholder="Address"
-                value={form.address}
-                onFocus={() => setFocused("address")}
-                onChangeText={(t) =>
-                  setForm({ ...form, address: t })
-                
-                }
-              />
+            <FormInput
+  placeholder="Address"
+  value={form.address}
+  isFocused={focused === "address"}
+  onFocus={() => setFocused("address")}
+  onBlur={() => setFocused(null)}
+  onChangeText={(t) =>
+    setForm({ ...form, address: t })
+  }
+/>
 
-              <FormInput
-                placeholder="State"
-                value={form.state}
-                onChangeText={(t) =>
-                  setForm({ ...form, state: t })
-                }
-              />
+<FormInput
+  placeholder="State"
+  value={form.state}
+  isFocused={focused === "state"}
+  onFocus={() => setFocused("state")}
+  onBlur={() => setFocused(null)}
+  onChangeText={(t) =>
+    setForm({ ...form, state: t })
+  }
+/>
 
-              <FormInput
-                placeholder="Pincode"
-                keyboardType="number-pad"
-                value={form.pincode}
-                onChangeText={(t) =>
-                  setForm({ ...form, pincode: t })
-                }
-              />
+<FormInput
+  placeholder="Pincode"
+  keyboardType="number-pad"
+  value={form.pincode}
+  isFocused={focused === "pincode"}
+  onFocus={() => setFocused("pincode")}
+  onBlur={() => setFocused(null)}
+  onChangeText={(t) =>
+    setForm({ ...form, pincode: t })
+  }
+/>
 
               <TouchableOpacity
                 style={styles.primaryBtn}

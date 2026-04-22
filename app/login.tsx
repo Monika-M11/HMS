@@ -512,7 +512,7 @@ const styles = StyleSheet.create({
   },
 
   primaryBtn: {
-    backgroundColor: C.primaryDark,
+    backgroundColor: C.primary,
     paddingVertical: 15,
     borderRadius: 12,
     alignItems: "center",

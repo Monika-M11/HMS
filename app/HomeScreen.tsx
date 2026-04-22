@@ -64,43 +64,46 @@ const C = Colors.light;
 export default function Home() {
   const [activeTab, setActiveTab] = useState("home");
 
-  const handleMenuPress = () => {
-    console.log("Menu pressed");
-  };
-
   return (
-    <LinearGradient
-      colors={[
-        C.gradientStart,
-        C.gradientStart,
-        "#ffffff",
-        "#ffffff",
-        `${C.gradientEnd}40`,
-      ]}
-      locations={[0, 0.25, 0.45, 0.85, 1]}
-      start={{ x: 0.2, y: 0 }}
-      end={{ x: 0.8, y: 1 }}
-      style={{ flex: 1 }}
-    >
-      <Header title="Home" onMenuPress={handleMenuPress} />
+   <LinearGradient
+    colors={[
+      C.gradientStart,     // 🔵 strong blue
+          // 🔵 extend blue (important)
+      "#ffffff",           // ⚪ white
+      "#ffffff",           // ⚪ extend white
+      `${C.gradientEnd}40` // 🌸 soft pink (slightly visible)
+    ]}
+    locations={[0, 0.25, 0.45, 0.85, 1]} 
+    start={{ x: 0.2, y: 0 }}
+    end={{ x: 0.8, y: 1 }}
+    style={{ flex: 1 }}
+  >
+      <Header title="Home">
+        {/* CONTENT */}
+        <View style={styles.content}>
+          <Text style={styles.bodyText}>
+            Home Screen Content
+          </Text>
+        </View>
 
-      {/* Body */}
-      <View style={styles.body}>
-        <Text style={styles.bodyText}>
-          Home Screen Content
-        </Text>
-      </View>
-
-      <Footer activeTab={activeTab} onTabChange={setActiveTab} />
+        {/* FOOTER */}
+        <Footer
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+        />
+      </Header>
     </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  body: {
+  content: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+  },
+  container: {
+    flex: 1,
   },
 
   bodyText: {

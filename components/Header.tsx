@@ -27,6 +27,7 @@ export default function Header({ title, onMenuPress, children }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    
   },
 
   header: {
@@ -36,6 +37,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.primary,
     paddingTop: 0,
     marginTop: 0,
+
+   
   },
 
   headerTitle: {
