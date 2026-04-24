@@ -50,20 +50,20 @@ export default function Footer({ activeTab = 'home', onTabChange }: FooterProps)
       path: '/HomeScreen' as const
     },
     { 
-      icon: 'briefcase-outline' as IconName, 
-      label: 'Project', 
+      icon: 'chatbubble-outline' as IconName, 
+      label: 'Consult', 
       tab: 'project',
       path: '/screens/Projects' as const
     },
     { 
-      icon: 'swap-horizontal-outline' as IconName, 
-      label: 'Transaction', 
+      icon: 'folder-outline' as IconName, 
+      label: 'Record', 
       tab: 'transaction',
       path: '/transaction' as const
     },
     { 
-      icon: 'cube-outline' as IconName, 
-      label: 'Stock', 
+      icon: 'cart-outline' as IconName, 
+      label: 'Order', 
       tab: 'stock',
       path: '/stock' as const
     },

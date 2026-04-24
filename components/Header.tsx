@@ -1,4 +1,5 @@
 import { Colors } from "@/constants/theme";
+import { StatusBar } from "expo-status-bar";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,6 +13,8 @@ interface Props {
 export default function Header({ title, onMenuPress, children }: Props) {
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
+
+       <StatusBar style="light" backgroundColor={Colors.light.primary} />
       
       {/* HEADER */}
       <View style={styles.header}>

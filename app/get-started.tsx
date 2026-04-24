@@ -1,12 +1,17 @@
+import Button from '@/components/Button';
 import { Colors } from "@/constants/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 const C = Colors.light;
 
 export default function GettingStarted() {
   const router = useRouter();
+
+const handleLogin = () => {
+  router.push("/login"); // or router.replace("/login")
+};
 
   return (
     <LinearGradient
@@ -31,12 +36,10 @@ export default function GettingStarted() {
         </Text>
 
         {/* Button */}
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => router.push("/login")}
-        >
-          <Text style={styles.buttonText}>Get Started</Text>
-        </TouchableOpacity>
+        
+          
+            <Button onPress={handleLogin}style={{ width: "50%" }}   >Get Started</Button>
+        
 
       </View>
     </LinearGradient>

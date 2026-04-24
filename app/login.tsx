@@ -358,7 +358,9 @@ import {
   View,
 } from "react-native";
 
+import Button from "@/components/Button";
 import FormInput from "@/components/formInput";
+import Loader from "@/components/Loader";
 import OtpBottomSheet from "@/components/OtpBottomSheet";
 import { Colors } from "@/constants/theme";
 
@@ -373,6 +375,7 @@ export default function Login() {
   const [phone, setPhone] = useState("");
  
   const [focused, setFocused] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
 const bottomSheetRef = useRef<any>(null);
 
@@ -386,7 +389,27 @@ const openSheet = () => {
   }
 };
 
-  
+  const handleLogin = async () => {
+  try {
+    if (!phone) return;
+
+    setLoading(true);
+
+    // simulate API / OTP delay
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    // 👉 open OTP sheet (or directly navigate if needed)
+    openSheet();
+
+    // 👉 OR if login success → go Home
+    // router.replace("/home");
+
+  } catch (err) {
+    console.log(err);
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <>
@@ -432,10 +455,9 @@ const openSheet = () => {
             onBlur={() => setFocused(null)}
           />
 
-          {/* Button */}
-          <TouchableOpacity style={styles.primaryBtn} onPress={openSheet}>
-            <Text style={styles.primaryText}>Send OTP</Text>
-          </TouchableOpacity>
+          <Button onPress={handleLogin}>
+  Send OTP
+</Button>
 
           {/* Footer */}
           <TouchableOpacity onPress={() => router.push("/register")}>
@@ -449,6 +471,7 @@ const openSheet = () => {
 
       {/* Bottom Sheet */}
       <OtpBottomSheet ref={bottomSheetRef} />
+      {loading && <Loader />}
     </>
   );
 }

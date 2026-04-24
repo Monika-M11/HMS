@@ -134,7 +134,7 @@ import BottomSheet, {
   BottomSheetBackdrop,
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
-import { BlurView } from 'expo-blur';
+
 import { useRouter } from "expo-router";
 import React, {
   useCallback,
@@ -174,7 +174,7 @@ const OtpBottomSheet = React.forwardRef<any>((_, ref) => {
     []
   );
 
-  // ✅ Keyboard listeners (MAIN FIX)
+  
   useEffect(() => {
     const showSub = Keyboard.addListener('keyboardDidShow', (e) => {
       setKeyboardHeight(e.endCoordinates.height);
@@ -197,17 +197,16 @@ const OtpBottomSheet = React.forwardRef<any>((_, ref) => {
       snapPoints={snapPoints}
       enablePanDownToClose
       backdropComponent={renderBackdrop}
-      backgroundStyle={styles.transparentBg}
+      backgroundStyle={{ backgroundColor: "#f5ebeb" }}
       handleIndicatorStyle={styles.handle}
       style={styles.shadow}
 
-      // ✅ Still useful (but not enough alone)
       keyboardBehavior="interactive"
       keyboardBlurBehavior="restore"
       android_keyboardInputMode="adjustResize"
     >
       {/* 🔥 GLASS UI */}
-      <BlurView intensity={70} tint="light" style={styles.glassContainer}>
+
         
         {/* ✅ CONTENT WITH DYNAMIC PUSH */}
         <BottomSheetView
@@ -248,26 +247,13 @@ const OtpBottomSheet = React.forwardRef<any>((_, ref) => {
           </TouchableOpacity>
         </BottomSheetView>
 
-      </BlurView>
+    
     </BottomSheet>
   );
 });
 
 
 const styles = StyleSheet.create({
-  transparentBg: {
-    backgroundColor: 'transparent',
-  },
-
-  glassContainer: {
-    flex: 1,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.2)',
-  },
 
   handle: {
     backgroundColor: 'rgba(255,255,255,0.6)',

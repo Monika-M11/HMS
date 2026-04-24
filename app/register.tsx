@@ -303,7 +303,6 @@ export default function Register() {
     phone: "",
     gender: "",
     dob: "",
-    age: "",
     address: "",
     state: "",
     pincode: "",
@@ -333,8 +332,9 @@ export default function Register() {
       setSelectedDate(date);
       setForm((prev) => ({
         ...prev,
-        dob: date.toDateString(),
-        age: calculateAge(date),
+        dob: `${date.getDate().toString().padStart(2, "0")}/${
+  (date.getMonth() + 1).toString().padStart(2, "0")
+}/${date.getFullYear()}`,
       }));
     }
   };
@@ -435,7 +435,13 @@ export default function Register() {
                 />
               )}
 
-              <FormInput placeholder="Age" value={form.age} editable={false} />
+              {form.dob !== "" && (
+  <Text style={styles.ageText}>
+    Your age is {calculateAge(selectedDate)}
+  </Text>
+)}
+
+          
 
             <FormInput
   placeholder="Address"
@@ -547,6 +553,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: C.textPrimary,
   },
+
+  ageText: {
+  fontSize: 13,
+  color: C.textSecondary,
+  marginTop: -8,
+  marginBottom: 10,
+  marginLeft: 4,
+},
 
   primaryBtn: {
     backgroundColor: C.primary,
